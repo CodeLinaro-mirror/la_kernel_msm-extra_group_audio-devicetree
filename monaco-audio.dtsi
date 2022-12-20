@@ -1,5 +1,5 @@
-#include <bindings/qcom,audio-ext-clk.h>
-#include <bindings/qcom,gpr.h>
+#include "../../msm-google-modules/audio/include/bindings/qcom,audio-ext-clk.h"
+#include "../../msm-google-modules/audio/include/bindings/qcom,gpr.h"
 #include "msm-audio-lpass.dtsi"
 
 &soc {
@@ -112,4 +112,3 @@
 	};
 
 };
-

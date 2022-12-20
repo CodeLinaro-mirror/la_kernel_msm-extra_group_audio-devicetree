@@ -1,6 +1,6 @@
-#include <bindings/qcom,audio-ext-clk.h>
-#include <bindings/qcom,lpass-cdc-clk-rsc.h>
-#include <bindings/audio-codec-port-types.h>
+#include "../../msm-google-modules/audio/include/bindings/qcom,audio-ext-clk.h"
+#include "../../msm-google-modules/audio/include/bindings/qcom,lpass-cdc-clk-rsc.h"
+#include "../../msm-google-modules/audio/include/bindings/audio-codec-port-types.h"
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include "monaco-lpi.dtsi"
 
@@ -304,4 +304,3 @@
 		#clock-cells = <1>;
 	};
 };
-
