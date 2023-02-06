@@ -14,7 +14,12 @@ dtbo-y += kalama-audio.dtbo \
 endif
 
 ifeq ($(CONFIG_ARCH_MONACO), y)
-dtbo-y += monaco-dmic-audio.dtbo
+dtbo-y += monaco-dmic-audio.dtbo \
+		monaco-slate-amic-idp-v2-audio.dtbo \
+		monaco-slate-atp-v1-audio.dtbo \
+		monaco-slate-dmic-idp-v1-audio.dtbo \
+		monaco-slate-wdp-v1-audio.dtbo \
+		monaco-slate-wsa-idp-v3-audio.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_SA8155), y)
@@ -23,6 +28,16 @@ endif
 
 ifeq ($(CONFIG_QTI_QUIN_GVM), y)
 dtbo-y +=  sa8155-vm-audio.dtbo
+dtbo-y +=  sa8195-vm-audio.dtbo
+  ifeq ($(QTI_TECHPACK), y)
+      dtbo-y +=  direwolf-vm-lv-audio.dtbo
+  else
+      dtbo-y +=  direwolf-vm-la-audio.dtbo
+  endif
+endif
+
+ifeq ($(CONFIG_ARCH_LEMANS), y)
+dtbo-y +=  lemans-audio.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_KHAJE), y)
@@ -45,15 +60,19 @@ dtbo-y += khaje-audio.dtbo \
 endif
 
 ifeq ($(CONFIG_ARCH_SDXPINN), y)
-	ifeq ($(TARGET_SUPPORT), sa525m)
-		dtbo-y += sa525m-audio.dtbo
-	else
-		dtbo-y +=  sdxpinn-audio.dtbo
-	endif
+dtbo-y +=  sdxpinn-audio.dtbo
+endif
+
+ifeq ($(CONFIG_ARCH_SDXBAAGHA), y)
+dtbo-y +=  sdxbaagha-audio.dtbo
 endif
 
 ifeq ($(TARGET_SUPPORT), sa410m)
 dtbo-y += sa410m-audio-idp.dtbo
+endif
+
+ifeq ($(TARGET_SUPPORT), sa525m)
+dtbo-y += sa525m-audio.dtbo
 endif
 
  always-y    := $(dtb-y) $(dtbo-y)
